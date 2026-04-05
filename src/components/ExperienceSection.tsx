@@ -113,14 +113,17 @@ export const ExperienceSection = () => {
 
                     {/* Quick Tech Preview */}
                     <div className={`flex flex-wrap gap-2 mt-4 ${index % 2 === 0 ? "md:justify-end" : ""}`}>
-                      {exp.technologies.slice(0, 3).map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-2.5 py-1 bg-secondary/50 border border-border rounded-md text-xs text-muted-foreground"
-                        >
-                          {tech}
-                        </span>
-                      ))}
+                      {exp.technologies.slice(0, 3).map((tech, idx) => {
+                        const techName = typeof tech === 'string' ? tech : tech.name;
+                        return (
+                          <span
+                            key={idx}
+                            className="px-2.5 py-1 bg-secondary/50 border border-border rounded-md text-xs text-muted-foreground"
+                          >
+                            {techName}
+                          </span>
+                        );
+                      })}
                       {exp.technologies.length > 3 && (
                         <span className="px-2.5 py-1 text-xs text-muted-foreground">
                           +{exp.technologies.length - 3} more

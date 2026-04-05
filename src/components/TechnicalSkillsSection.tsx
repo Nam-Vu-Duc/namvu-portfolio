@@ -1,9 +1,16 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
+import * as Icons from "lucide-react";
 import data from "@/data/data.json";
 
 const skillCategories = data.technicalSkills;
+
+const getTechIcon = (iconName?: string) => {
+  if (!iconName) return null;
+  const IconComponent = (Icons as any)[iconName];
+  return IconComponent ? <IconComponent className="w-4 h-4" /> : null;
+};
 
 export const TechnicalSkillsSection = () => {
   const ref = useRef(null);
@@ -57,20 +64,25 @@ export const TechnicalSkillsSection = () => {
               </div>
 
               <div className="flex flex-wrap gap-2">
-                {category.skills.map((skill, skillIndex) => (
-                  <motion.span
-                    key={skill}
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                    transition={{
-                      duration: 0.3,
-                      delay: 0.1 * categoryIndex + 0.05 * skillIndex,
-                    }}
-                    className="px-3 py-1.5 bg-secondary/50 border border-border rounded-lg text-sm text-muted-foreground group-hover:border-primary/30 group-hover:text-foreground transition-all duration-300"
-                  >
-                    {skill}
-                  </motion.span>
-                ))}
+                {category.skills.map((skill, skillIndex) => {
+                  const skillName = typeof skill === 'string' ? skill : skill.name;
+                  const skillIcon = typeof skill === 'string' ? null : skill.icon;
+                  return (
+                    <motion.span
+                      key={skillName}
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      animate={isInView ? { opacity: 1, scale: 1 } : {}}
+                      transition={{
+                        duration: 0.3,
+                        delay: 0.1 * categoryIndex + 0.05 * skillIndex,
+                      }}
+                      className="px-3 py-1.5 bg-secondary/50 border border-border rounded-lg text-sm text-muted-foreground group-hover:border-primary/30 group-hover:text-foreground transition-all duration-300 flex items-center gap-1.5"
+                    >
+                      {getTechIcon(skillIcon)}
+                      {skillName}
+                    </motion.span>
+                  );
+                })}
               </div>
             </motion.div>
           ))}

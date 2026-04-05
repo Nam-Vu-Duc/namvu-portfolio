@@ -47,47 +47,47 @@
       "title": "Big Data",
       "icon": "",
       "skills": [
-        "Kafka",
-        "Spark",
-        "Airflow",
-        "dbt"
+        {"name": "Kafka", "icon": "MessageSquare"},
+        {"name": "Spark", "icon": "Zap"},
+        {"name": "Airflow", "icon": "GitBranch"},
+        {"name": "dbt", "icon": "Database"}
       ]
     },
     {
       "title": "Cloud",
       "icon": "",
       "skills": [
-        "Azure",
-        "Fabric",
-        "GCP",
-        "AWS"
+        {"name": "Azure", "icon": "Cloud"},
+        {"name": "Fabric", "icon": "Grid3x3"},
+        {"name": "GCP", "icon": "Cloud"},
+        {"name": "AWS", "icon": "CloudDrizzle"}
       ]
     },
     {
       "title": "Databases",
       "icon": "",
       "skills": [
-        "PostgreSQL",
-        "MySQL",
-        "MongoDB"
+        {"name": "PostgreSQL", "icon": "Database"},
+        {"name": "MySQL", "icon": "Database"},
+        {"name": "MongoDB", "icon": "Database"}
       ]
     },
     {
       "title": "Languages",
       "icon": "",
       "skills": [
-        "Python",
-        "SQL",
-        "JavaScript"
+        {"name": "Python", "icon": "Code"},
+        {"name": "SQL", "icon": "Code2"},
+        {"name": "JavaScript", "icon": "Code"}
       ]
     },
     {
       "title": "Visualization",
       "icon": "",
       "skills": [
-        "PowerBI",
-        "Tableau",
-        "Superset"
+        {"name": "PowerBI", "icon": "BarChart3"},
+        {"name": "Tableau", "icon": "LineChart"},
+        {"name": "Superset", "icon": "PieChart"}
       ]
     }
   ],
@@ -119,16 +119,16 @@
         "Supported integrating dbt with DataHub to enhance data governance capabilities, centralized data cataloging, data quality monitoring, and end-to-end data lineage tracking across the healthcare data platform."
       ],
       "technologies": [
-        "Azure Data Factory",
-        "FHIR APIs",
-        "Azure Event Hubs",
-        "Azure Data Lake",
-        "Fabric Data Pipelines",
-        "Microsoft Teams",
-        "Spark",
-        "dbt",
-        "Power BI",
-        "DataHub"
+        {"name": "Azure Data Factory", "icon": "Factory"},
+        {"name": "FHIR APIs", "icon": "Network"},
+        {"name": "Azure Event Hubs", "icon": "Zap"},
+        {"name": "Azure Data Lake", "icon": "Database"},
+        {"name": "Fabric Data Pipelines", "icon": "GitBranch"},
+        {"name": "Microsoft Teams", "icon": "Users"},
+        {"name": "Spark", "icon": "Zap"},
+        {"name": "dbt", "icon": "Database"},
+        {"name": "Power BI", "icon": "BarChart3"},
+        {"name": "DataHub", "icon": "Network"}
       ]
     },
     {
@@ -143,12 +143,12 @@
         "Developed an automation solution for telesales reporting by aggregating raw data with Pandas, processing reports with Google Apps Script, and automating delivery via n8n. This reduced manual work by ~1 hour per day and improved reporting accuracy and timeliness."
       ],
       "technologies": [
-        "n8n",
-        "Nhanh.vn",
-        "Sapo",
-        "Brevo",
-        "Pandas",
-        "Google Apps Script"
+        {"name": "n8n", "icon": "Workflow"},
+        {"name": "Nhanh.vn", "icon": "ShoppingCart"},
+        {"name": "Sapo", "icon": "ShoppingCart"},
+        {"name": "Brevo", "icon": "Mail"},
+        {"name": "Pandas", "icon": "Table"},
+        {"name": "Google Apps Script", "icon": "Code"}
       ]
     }
   ],
@@ -157,19 +157,26 @@
       {
         "title": "Fabric Data Platform for BEAUTE Cosmetic",
         "description": "Fabric-based data platform using Lambda Architecture for e-commerce operations, enabling fraud detection, user behavior monitoring, and intelligent customer experience features.",
+        "achievements": [
+          "Ingestion: Built real-time data ingestion pipelines using MongoDB CDC connector and Fabric Eventstream to capture transactional changes and user behavior events from MongoDB and application services.",
+          "Pipeline: Orchestrated streaming and batch workflows across the platform using Fabric Eventhouse, KQL, and Fabric Data Pipelines, low-latency event processing, anomaly detection, and automated alerting through Fabric Activator.",
+          "Transformation: Developed big data processing using Spark with Medallion Architecture, incremental loading strategies, watermarking, and partitioning to efficiently process large-scale transactional and behavioral datasets.",
+          "Serving: Delivered a real-time analytics and insights dashboard integrated with our web application stack using WebSocket and Chart.js. Applied RAG techniques and content-based recommendation models to enhance product recommendations and customer engagement.",
+          "Governance: Implemented data quality validation using Great Expectations to automatically detect and reject malformed or inconsistent records before loading into the Silver and Gold layers."
+        ],
         "technologies": [
-          "MongoDB CDC connector",
-          "Fabric Eventstream",
-          "Fabric Eventhouse",
-          "KQL",
-          "Fabric Data Pipelines",
-          "Fabric Activator",
-          "Spark",
-          "Medallion Architecture",
-          "WebSocket",
-          "Chart.js",
-          "RAG techniques",
-          "Great Expectations"
+          {"name": "MongoDB CDC connector", "icon": "Database"},
+          {"name": "Fabric Eventstream", "icon": "Zap"},
+          {"name": "Fabric Eventhouse", "icon": "Database"},
+          {"name": "KQL", "icon": "Code2"},
+          {"name": "Fabric Data Pipelines", "icon": "GitBranch"},
+          {"name": "Fabric Activator", "icon": "Zap"},
+          {"name": "Spark", "icon": "Zap"},
+          {"name": "Medallion Architecture", "icon": "Layers"},
+          {"name": "WebSocket", "icon": "Network"},
+          {"name": "Chart.js", "icon": "BarChart3"},
+          {"name": "RAG techniques", "icon": "Brain"},
+          {"name": "Great Expectations", "icon": "CheckCircle2"}
         ],
         "metrics": [],
         "category": "Data Platform",
@@ -242,13 +249,6 @@
         "category": "Data Engineering"
       },
       {
-        "title": "Google Data Engineer",
-        "issuer": "Google",
-        "date": "",
-        "credentialUrl": "",
-        "category": "Data Engineering"
-      },
-      {
         "title": "DataCamp Data Engineer",
         "issuer": "DataCamp",
         "date": "",
@@ -268,20 +268,6 @@
         "date": "",
         "credentialUrl": "",
         "category": "Productivity"
-      },
-      {
-        "title": "TOEIC (850 LR & 320 SW)",
-        "issuer": "ETS",
-        "date": "",
-        "credentialUrl": "",
-        "category": "Language"
-      },
-      {
-        "title": "Chinese HSK3",
-        "issuer": "Hanban",
-        "date": "",
-        "credentialUrl": "",
-        "category": "Language"
       }
     ],
     "awards": [
