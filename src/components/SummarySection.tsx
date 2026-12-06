@@ -102,7 +102,7 @@ export const SummarySection = () => {
 
             <div className="space-y-4 text-muted-foreground text-lg leading-relaxed">
               <p>
-                I'm Nam – A Data Engineer with nearly 2 years of hands-on experience in designing and optimizing cloud-based data platforms on AWS, Microsoft Azure, and Fabric. Strong background in building scalable data pipelines with Apache Airflow and dbt, optimizing SQL performance, and implementing data governance for analytics and BI. Additionally, experienced in software development, low-code/no-code solutions, and Agile/Scrum project delivery. Also a former double major in Information Systems and Economics, I bring both technical and business perspectives to data engineering solutions.
+                I’m Nam, a Data Engineer with 3 years of experience building and optimizing cloud-based data platforms across AWS and Microsoft Fabric. My expertise spans scalable data pipelines, SQL optimization, data quality, and governance, complemented by experience in software development, automation, and Agile/Scrum delivery. With a background in Economics, I bridge technical and business perspectives to design data solutions that deliver measurable value.
               </p>
             </div>
 

@@ -4,63 +4,81 @@
       {
         "icon": "",
         "label": "",
-        "description": "1 year of hands-on experience designing and optimizing cloud-based data platforms on AWS, Microsoft Azure, and Fabric."
+        "description": "3 years of experience building and optimizing cloud-based data platforms across AWS and Microsoft Fabric."
       },
       {
         "icon": "",
         "label": "",
-        "description": "Strong background in building scalable data pipelines with Apache Airflow and dbt, optimizing SQL performance, and implementing data governance for analytics and BI."
+        "description": "Expertise in scalable data pipelines, SQL optimization, data quality, and data governance for analytics and BI."
       },
       {
         "icon": "",
         "label": "",
-        "description": "Experienced in software development, low-code/no-code solutions, and Agile/Scrum project delivery."
+        "description": "Experience in software development, automation, and Agile/Scrum delivery across data and business workflows."
       },
       {
         "icon": "",
         "label": "",
-        "description": "Former double major in Information Systems and Economics, bringing both technical and business perspectives to data engineering solutions."
+        "description": "Background in Economics and Management Information Systems, combining technical and business perspectives in solution design."
       }
     ],
     "tags": [
       "Data Engineer",
       "Cloud Data Platforms",
       "AWS",
-      "Microsoft Azure",
-      "Fabric",
+      "Microsoft Fabric",
+      "Azure",
+      "Snowflake",
       "Data Pipelines",
-      "Apache Airflow",
+      "Airflow",
       "dbt",
-      "SQL Performance Optimization",
+      "Spark",
+      "SQL Optimization",
+      "Data Quality",
       "Data Governance",
+      "Power BI",
       "Analytics",
-      "BI",
-      "Software Development",
-      "Low-code/No-code",
+      "Automation",
       "Agile/Scrum",
-      "Information Systems",
-      "Economics"
+      "Economics",
+      "Management Information Systems"
     ]
   },
   "technicalSkills": [
     {
-      "title": "Big Data",
+      "title": "Big Data & Processing",
       "icon": "",
       "skills": [
         {"name": "Kafka", "icon": "MessageSquare"},
         {"name": "Spark", "icon": "Zap"},
         {"name": "Airflow", "icon": "GitBranch"},
-        {"name": "dbt", "icon": "Database"}
+        {"name": "dbt", "icon": "Database"},
+        {"name": "Snowflake", "icon": "Database"},
+        {"name": "Databricks", "icon": "Cpu"}
       ]
     },
     {
-      "title": "Cloud",
+      "title": "Cloud & Data Platform",
       "icon": "",
       "skills": [
+        {"name": "AWS", "icon": "CloudDrizzle"},
         {"name": "Azure", "icon": "Cloud"},
-        {"name": "Fabric", "icon": "Grid3x3"},
-        {"name": "GCP", "icon": "Cloud"},
-        {"name": "AWS", "icon": "CloudDrizzle"}
+        {"name": "Microsoft Fabric", "icon": "Grid3x3"},
+        {"name": "ADLS", "icon": "Database"},
+        {"name": "S3", "icon": "Cloud"},
+        {"name": "EMR", "icon": "Cloud"}
+      ]
+    },
+    {
+      "title": "Data Quality & Governance",
+      "icon": "",
+      "skills": [
+        {"name": "Great Expectations", "icon": "CheckCircle2"},
+        {"name": "DataHub", "icon": "Network"},
+        {"name": "Data Lineage", "icon": "GitBranch"},
+        {"name": "Medallion Architecture", "icon": "Layers"},
+        {"name": "FHIR", "icon": "ShieldCheck"},
+        {"name": "Data Modeling", "icon": "Table2"}
       ]
     },
     {
@@ -69,7 +87,8 @@
       "skills": [
         {"name": "PostgreSQL", "icon": "Database"},
         {"name": "MySQL", "icon": "Database"},
-        {"name": "MongoDB", "icon": "Database"}
+        {"name": "MongoDB", "icon": "Database"},
+        {"name": "Snowflake", "icon": "Database"}
       ]
     },
     {
@@ -82,41 +101,68 @@
       ]
     },
     {
-      "title": "Visualization",
+      "title": "Visualization & BI",
       "icon": "",
       "skills": [
-        {"name": "PowerBI", "icon": "BarChart3"},
+        {"name": "Power BI", "icon": "BarChart3"},
         {"name": "Tableau", "icon": "LineChart"},
         {"name": "Superset", "icon": "PieChart"}
       ]
     }
   ],
   "softSkills": [
-    "English Proficiency (TOEIC 850 LR, 320 SW)",
-    "Basic Chinese (H3)",
-    "Problem Solving & Critical Thinking",
-    "Communication & Collaboration",
-    "Adaptability & Continuous Learning",
-    "Data Platforms",
+    "English (TOEIC 850 LR & 320 SW)",
+    "Chinese (HSK3)",
+    "Problem Solving",
+    "Collaboration",
+    "Agile / Scrum",
     "Data Governance",
     "Data Quality",
-    "Documentation & Knowledge Sharing"
+    "Documentation",
+    "Process Automation"
   ],
   "experience": [
     {
       "title": "DATA ENGINEER",
+      "company": "OPTUM RISK ANALYTICS - DATA SERVICE TEAM",
+      "location": "",
+      "period": "2024 - 2025",
+      "description": "AWS-based platform for risk adjustment services, medical coding, and data analytics for healthcare payers and providers.",
+      "achievements": [
+        "Optimized data platform capabilities by maintaining and developing new features across Snowflake and AWS services, including S3, EMR, EKS, Glue, and Athena, to support evolving business requirements.",
+        "Ensured pipeline reliability and data quality by monitoring Airflow workflows, troubleshooting EMR jobs, validating data with Great Expectations, investigating API failures, and resolving infrastructure issues.",
+        "Resolved critical data issues by identifying root causes across missing or duplicated records, business requirement gaps, and client configuration issues.",
+        "Strengthened cross-team delivery by collaborating with US-based Enterprise, Application, and Product teams in Agile environments to clarify requirements and deliver data solutions.",
+        "Improved deployment reliability and consistency through GitHub version control, GitHub Actions CI/CD, and infrastructure management with Terraform."
+      ],
+      "technologies": [
+        {"name": "AWS", "icon": "CloudDrizzle"},
+        {"name": "Snowflake", "icon": "Database"},
+        {"name": "S3", "icon": "Cloud"},
+        {"name": "EMR", "icon": "Cloud"},
+        {"name": "EKS", "icon": "Cloud"},
+        {"name": "Glue", "icon": "Database"},
+        {"name": "Athena", "icon": "Cloud"},
+        {"name": "Airflow", "icon": "GitBranch"},
+        {"name": "Great Expectations", "icon": "CheckCircle2"},
+        {"name": "GitHub Actions", "icon": "Github"},
+        {"name": "Terraform", "icon": "ServerCog"}
+      ]
+    },
+    {
+      "title": "DATA ENGINEER",
       "company": "FPT SOFTWARE",
       "location": "",
-      "period": "5/2025 - Present",
-      "description": "FPT Software is a leading global IT services provider in Vietnam, specializing in digital transformation, software development, and outsourcing across various industries.",
+      "period": "04/2025 - Present",
+      "description": "Cloud Data Platform for Healthcare Providers: Azure-based healthcare data platform for integrating hospital systems into a standardized healthcare data model, scalable analytics, and external healthcare integrations.",
       "achievements": [
-        "Supported designing data ingestion mechanisms to connect hospital systems through Azure Data Factory connectors and FHIR APIs via Azure Event Hubs, landing all raw data into Azure Data Lake to ensure immutable storage, traceability, and downstream processing.",
-        "Orchestrated data workflows using Fabric Data Pipelines, fault-tolerant with retries, fallback, and schema evolution through pre-validation configuration tables, monitoring with pipeline run notifications integrated into Microsoft Teams.",
-        "Implemented big data transformations using Spark for distributed processing, converting raw AS-IS data into standardized raw layers, and dbt with fully supported API to build Silver and Gold layers for data modeling, aggregation, and data quality validation.",
-        "Additionally supported the development of AI mapping engine, a tool automatically mapping between heterogeneous schemas, significantly reducing manual schema mapping effort through AI-assisted suggestions.",
-        "Delivered operational and analytical healthcare insights, pipeline monitoring and data quality through Power BI dashboards.",
-        "Exposed FHIR APIs to enable external system integrations and support healthcare interoperability requirements.",
-        "Supported integrating dbt with DataHub to enhance data governance capabilities, centralized data cataloging, data quality monitoring, and end-to-end data lineage tracking across the healthcare data platform."
+        "Established data integrity and traceability by designing Medallion Architecture with ADLS and managing data lineage and metadata with DataHub.",
+        "Improved pipeline scalability and fault tolerance by implementing schema validation, retry, and fallback mechanisms in orchestrated workflows using Data Pipelines.",
+        "Enhanced data quality and analytics readiness through Spark-based transformations, dbt data validation, star-schema modeling, and Power BI dashboards.",
+        "Reduced manual field-mapping effort and accelerated data onboarding by contributing to an AI-powered mapping engine for heterogeneous healthcare data sources.",
+        "Improved development consistency and collaboration through Azure DevOps version control and Fabric workspaces.",
+        "Played a key role in healthcare interoperability by exposing FHIR APIs to enable external system integrations and support healthcare data exchange requirements.",
+        "Integrated dbt with DataHub to improve data governance, centralized data cataloging, data quality monitoring, and end-to-end lineage tracking."
       ],
       "technologies": [
         {"name": "Azure Data Factory", "icon": "Factory"},
@@ -128,55 +174,52 @@
         {"name": "Spark", "icon": "Zap"},
         {"name": "dbt", "icon": "Database"},
         {"name": "Power BI", "icon": "BarChart3"},
-        {"name": "DataHub", "icon": "Network"}
+        {"name": "DataHub", "icon": "Network"},
+        {"name": "Azure DevOps", "icon": "GitBranch"}
       ]
     },
     {
-      "title": "SOFTWARE IMPLEMENTATION",
+      "title": "SOLUTION ENGINEER",
       "company": "LUKLAK",
       "location": "",
-      "period": "5/2024 - 12/2024",
+      "period": "04/2024 - 01/2025",
       "description": "Luklak is a next-generation unified & universal enterprise application platform that integrates diverse and specialized business functions into a single system.",
       "achievements": [
-        "Delivered customized software solutions for 10+ businesses across diverse industries by gathering, analyzing, and clarifying client requirements, optimized operations in areas such as CRM and HRM.",
-        "Designed and deployed automated workflows using n8n, and integrated Luklak with third-party platforms (e.g., Nhanh.vn, Sapo, Brevo), enabling seamless data exchange and reducing manual effort in daily operations.",
-        "Developed an automation solution for telesales reporting by aggregating raw data with Pandas, processing reports with Google Apps Script, and automating delivery via n8n. This reduced manual work by ~1 hour per day and improved reporting accuracy and timeliness."
+        "Delivered customized business solutions for 10+ businesses across diverse industries by consulting clients, analyzing business processes, and translating requirements into tailored CRM, HRM, SCM, and other solutions.",
+        "Reduced daily operational effort by integrating Luklak with third-party platforms such as Nhanh.vn and Sapo and automating business workflows using n8n.",
+        "Reduced telesales reporting time by ~1 hour/day and improved accuracy by automating reporting with Pandas, Google Apps Script, and n8n.",
+        "Strengthened cross-functional solution delivery by collaborating with Sales and Product teams to clarify requirements, address business needs, and coordinate implementation.",
+        "Improved solution communication and implementation by creating technical documentation, system/workflow diagrams, and solution specifications for internal and client-facing use."
       ],
       "technologies": [
         {"name": "n8n", "icon": "Workflow"},
-        {"name": "Nhanh.vn", "icon": "ShoppingCart"},
-        {"name": "Sapo", "icon": "ShoppingCart"},
-        {"name": "Brevo", "icon": "Mail"},
         {"name": "Pandas", "icon": "Table"},
-        {"name": "Google Apps Script", "icon": "Code"}
+        {"name": "Google Apps Script", "icon": "Code"},
+        {"name": "Nhanh.vn", "icon": "ShoppingCart"},
+        {"name": "Sapo", "icon": "ShoppingCart"}
       ]
     }
   ],
   "projects": {
     "projects": [
       {
-        "title": "Fabric Data Platform for BEAUTE Cosmetic",
-        "description": "Fabric-based data platform using Lambda Architecture for e-commerce operations, enabling fraud detection, user behavior monitoring, and intelligent customer experience features.",
+        "title": "Fabric Data Platform for BEAUTÉ Cosmetic (2nd Prize – FPT Data Hackathon 2025)",
+        "description": "A Lambda architecture data platform on Microsoft Fabric addressing real-time analytics, customer tracking, and personalized shopping needs.",
         "achievements": [
-          "Ingestion: Built real-time data ingestion pipelines using MongoDB CDC connector and Fabric Eventstream to capture transactional changes and user behavior events from MongoDB and application services.",
-          "Pipeline: Orchestrated streaming and batch workflows across the platform using Fabric Eventhouse, KQL, and Fabric Data Pipelines, low-latency event processing, anomaly detection, and automated alerting through Fabric Activator.",
-          "Transformation: Developed big data processing using Spark with Medallion Architecture, incremental loading strategies, watermarking, and partitioning to efficiently process large-scale transactional and behavioral datasets.",
-          "Serving: Delivered a real-time analytics and insights dashboard integrated with our web application stack using WebSocket and Chart.js. Applied RAG techniques and content-based recommendation models to enhance product recommendations and customer engagement.",
-          "Governance: Implemented data quality validation using Great Expectations to automatically detect and reject malformed or inconsistent records before loading into the Silver and Gold layers."
+          "Developed a feature-rich web application integrating MoMo payments, OAuth/RBAC authentication, fraud detection, real-time Content-Based Filtering recommendations, RAG-powered chatbot, monitoring, analytics, and automated alerts.",
+          "Enabled real-time customer behavior analysis and early fraud detection by ingesting clicks, scrolls, cart actions, and requests through APIs and streaming pipelines with Real-Time Hub.",
+          "Implemented end-to-end customer activity tracking by synchronizing application data into optimized Lakehouse storage through fault-tolerant, scalable CDC pipelines.",
+          "Established a reliable single source of truth by applying Medallion Architecture, Spark-based large-scale transformations, and Great Expectations for automated data quality validation."
         ],
         "technologies": [
-          {"name": "MongoDB CDC connector", "icon": "Database"},
-          {"name": "Fabric Eventstream", "icon": "Zap"},
-          {"name": "Fabric Eventhouse", "icon": "Database"},
-          {"name": "KQL", "icon": "Code2"},
-          {"name": "Fabric Data Pipelines", "icon": "GitBranch"},
-          {"name": "Fabric Activator", "icon": "Zap"},
+          {"name": "Microsoft Fabric", "icon": "Grid3x3"},
+          {"name": "Real-Time Hub", "icon": "Zap"},
           {"name": "Spark", "icon": "Zap"},
-          {"name": "Medallion Architecture", "icon": "Layers"},
-          {"name": "WebSocket", "icon": "Network"},
-          {"name": "Chart.js", "icon": "BarChart3"},
-          {"name": "RAG techniques", "icon": "Brain"},
-          {"name": "Great Expectations", "icon": "CheckCircle2"}
+          {"name": "Lakehouse", "icon": "Database"},
+          {"name": "CDC", "icon": "RefreshCw"},
+          {"name": "Great Expectations", "icon": "CheckCircle2"},
+          {"name": "RAG", "icon": "Brain"},
+          {"name": "OAuth", "icon": "ShieldCheck"}
         ],
         "metrics": [],
         "category": "Data Platform",
@@ -192,21 +235,6 @@
     ]
   },
   "education": [
-    {
-      "degree": "Master of Data Science",
-      "school": "Hanoi University of Science and Technology (HUST)",
-      "location": "",
-      "period": "2026 - Present",
-      "gpa": "3.76/4",
-      "description": "",
-      "highlights": [
-        "Maths",
-        "Probability Statistics",
-        "Creativity",
-        "Innovation",
-        "Micro-macro economics"
-      ]
-    },
     {
       "degree": "Bachelor of Management Information Systems",
       "school": "National Economics University (NEU)",
@@ -237,12 +265,32 @@
         "Innovation",
         "Micro-macro economics"
       ]
+    },
+    {
+      "degree": "Coursera Learning Paths",
+      "school": "Coursera",
+      "location": "",
+      "period": "2025 - Present",
+      "gpa": "In progress",
+      "description": "IBM Generative AI Engineering, Snowflake Data Engineering, AWS Cloud Solutions Architect, and related courses.",
+      "highlights": [
+        "Generative AI Engineering",
+        "Snowflake Data Engineering",
+        "AWS Cloud Solutions Architect"
+      ]
     }
   ],
   "certifications": {
     "certifications": [
       {
-        "title": "Microsoft Fabric Data Engineer",
+        "title": "AWS Data Engineer (DEA-C01)",
+        "issuer": "AWS",
+        "date": "",
+        "credentialUrl": "",
+        "category": "Data Engineering"
+      },
+      {
+        "title": "Microsoft Fabric Data Engineer (DP-700)",
         "issuer": "Microsoft",
         "date": "",
         "credentialUrl": "",
@@ -256,26 +304,25 @@
         "category": "Data Engineering"
       },
       {
-        "title": "Google Data Analytics",
-        "issuer": "Google",
-        "date": "",
-        "credentialUrl": "",
-        "category": "Data Analytics"
-      },
-      {
         "title": "Microsoft Office Specialist",
         "issuer": "Microsoft",
         "date": "",
         "credentialUrl": "",
         "category": "Productivity"
-      }
-    ],
-    "awards": [
+      },
       {
-        "title": "Second Prize, FPT Data Hackathon",
-        "organization": "FPT",
-        "year": "2025",
-        "description": "Awarded for the Fabric Data Platform for BEAUTE Cosmetic project."
+        "title": "TOEIC (850 LR & 320 SW)",
+        "issuer": "ETS",
+        "date": "",
+        "credentialUrl": "",
+        "category": "Language"
+      },
+      {
+        "title": "HSK3",
+        "issuer": "Chinese Proficiency Test",
+        "date": "",
+        "credentialUrl": "",
+        "category": "Language"
       }
     ]
   },
@@ -283,17 +330,17 @@
     "socialLinks": [
       {
         "icon": "Github",
-        "href": "",
+        "href": "https://github.com/Nam-Vu-Duc",
         "label": "Github"
       },
       {
         "icon": "Linkedin",
-        "href": "",
+        "href": "https://www.linkedin.com/in/nam-vu-duc/",
         "label": "Linkedin"
       },
       {
         "icon": "Portfolio",
-        "href": "",
+        "href": "/",
         "label": "Portfolio"
       }
     ]

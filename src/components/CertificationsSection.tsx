@@ -1,12 +1,11 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { Award, Calendar, Trophy, Star } from "lucide-react";
+import { Award, Calendar } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import data from "@/data/data.json";
 
 const certifications = data.certifications.certifications;
-const awards = data.certifications.awards;
 
 export const CertificationsSection = () => {
   const ref = useRef(null);
@@ -29,7 +28,7 @@ export const CertificationsSection = () => {
             transition={{ delay: 0.1 }}
             className="text-3xl md:text-4xl font-bold mb-4"
           >
-            Certifications & Awards
+            Certifications
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -37,95 +36,48 @@ export const CertificationsSection = () => {
             transition={{ delay: 0.2 }}
             className="text-muted-foreground max-w-2xl mx-auto"
           >
-            Professional credentials and recognition
+            Professional credentials and learning milestones
           </motion.p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
-          {/* Certifications */}
-          <div>
-            <motion.h3
-              initial={{ opacity: 0, x: -20 }}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ delay: 0.3 }}
-              className="text-2xl font-semibold mb-6 flex items-center gap-2"
-            >
-              <Award className="w-6 h-6 text-primary" />
-              Certifications
-            </motion.h3>
-
-            <div className="space-y-4">
-              {certifications.map((cert, index) => (
-                <motion.a
-                  key={index}
-                  href={cert.credentialUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ delay: 0.4 + index * 0.1 }}
-                  className="block bg-card/70 rounded-lg border border-border/50 p-5 hover:border-primary/50 hover:bg-card/100 transition-all duration-300 group"
-                >
-                  <div className="flex items-start justify-between gap-3 mb-2">
-                    <h4 className="font-semibold text-foreground group-hover:text-primary transition-colors flex-1">
-                      {cert.title}
-                    </h4>
-                    <Badge variant="secondary" className="text-xs flex-shrink-0">
-                      {cert.category}
-                    </Badge>
-                  </div>
-                  <p className="text-sm text-muted-foreground mb-2">{cert.issuer}</p>
-                  <p className="text-xs text-primary/70 flex items-center gap-1">
-                    <Calendar className="w-3 h-3" />
-                    {cert.date}
-                  </p>
-                </motion.a>
-              ))}
-            </div>
-          </div>
-
-          {/* Awards */}
-          <div>
-            <motion.h3
-              initial={{ opacity: 0, x: -20 }}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ delay: 0.3 }}
-              className="text-2xl font-semibold mb-6 flex items-center gap-2"
-            >
-              <Trophy className="w-6 h-6 text-primary" />
-              Awards
-            </motion.h3>
-
-            <div className="space-y-4">
-              {awards.map((award, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ delay: 0.4 + index * 0.1 }}
-                  className="bg-card/70 rounded-lg border border-border/50 p-5 hover:border-primary/50 hover:bg-card/100 transition-all duration-300 group"
-                >
-                  <div className="flex items-start gap-3 mb-2">
-                    <Star className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
-                    <div className="flex-1">
-                      <h4 className="font-semibold text-foreground group-hover:text-primary transition-colors">
-                        {award.title}
+        <div className="max-w-5xl mx-auto">
+          <div className="grid gap-4 md:grid-cols-2">
+            {certifications.map((cert, index) => (
+              <motion.a
+                key={index}
+                href={cert.credentialUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, y: 20 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ delay: 0.3 + index * 0.08 }}
+                className="group block bg-card/70 rounded-xl border border-border/50 p-5 transition-all duration-300 hover:border-primary/50 hover:bg-card/100 hover:shadow-lg hover:shadow-primary/5"
+              >
+                <div className="flex items-start justify-between gap-3 mb-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="rounded-lg bg-primary/10 p-2 text-primary">
+                      <Award className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <h4 className="font-semibold text-foreground group-hover:text-primary transition-colors truncate">
+                        {cert.title}
                       </h4>
                     </div>
                   </div>
-                  <p className="text-sm text-muted-foreground mb-2 ml-8">
-                    {award.organization}
-                  </p>
-                  <p className="text-xs text-muted-foreground mb-2 ml-8">
-                    {award.description}
-                  </p>
-                  <p className="text-xs text-primary/70 flex items-center gap-1 ml-8">
+                  <Badge variant="secondary" className="text-[10px] uppercase tracking-wide flex-shrink-0">
+                    {cert.category}
+                  </Badge>
+                </div>
+
+                <div className="space-y-2 text-sm text-muted-foreground">
+                  <p>{cert.issuer}</p>
+                  <p className="text-xs text-primary/70 flex items-center gap-1">
                     <Calendar className="w-3 h-3" />
-                    {award.year}
+                    {cert.date || "Credential"}
                   </p>
-                </motion.div>
-              ))}
-            </div>
+                </div>
+              </motion.a>
+            ))}
           </div>
         </div>
       </div>
