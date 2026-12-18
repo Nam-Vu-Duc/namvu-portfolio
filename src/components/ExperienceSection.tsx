@@ -11,9 +11,11 @@ export const ExperienceSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [selectedExp, setSelectedExp] = useState<DetailItem | null>(null);
+  const [selectedExpIndex, setSelectedExpIndex] = useState<number | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const handleExpClick = (exp: typeof experiences[0]) => {
+  const selectExperience = (index: number) => {
+    const exp = experiences[index];
     setSelectedExp({
       title: exp.title,
       company: exp.company,
@@ -22,6 +24,11 @@ export const ExperienceSection = () => {
       achievements: exp.achievements,
       technologies: exp.technologies,
     });
+    setSelectedExpIndex(index);
+  };
+
+  const handleExpClick = (index: number) => {
+    selectExperience(index);
     setIsModalOpen(true);
   };
 
@@ -64,7 +71,7 @@ export const ExperienceSection = () => {
 
             {experiences.map((exp, index) => (
               <motion.div
-                key={exp.company}
+                key={`${exp.company}-${exp.title}-${index}`}
                 initial={{ opacity: 0, y: 30 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
@@ -84,7 +91,7 @@ export const ExperienceSection = () => {
                   }`}
                 >
                   <button
-                    onClick={() => handleExpClick(exp)}
+                    onClick={() => handleExpClick(index)}
                     className="w-full text-left bg-gradient-card border border-border rounded-2xl p-6 hover:border-primary/50 transition-all duration-300 group cursor-pointer hover:shadow-lg hover:shadow-primary/10"
                   >
                     {/* Header */}
@@ -147,6 +154,24 @@ export const ExperienceSection = () => {
         onClose={() => setIsModalOpen(false)}
         item={selectedExp}
         type="experience"
+        navigation={
+          selectedExpIndex === null
+            ? undefined
+            : {
+                current: selectedExpIndex + 1,
+                total: experiences.length,
+                onPrevious: () => {
+                  if (selectedExpIndex > 0) {
+                    selectExperience(selectedExpIndex - 1);
+                  }
+                },
+                onNext: () => {
+                  if (selectedExpIndex < experiences.length - 1) {
+                    selectExperience(selectedExpIndex + 1);
+                  }
+                },
+              }
+        }
       />
     </>
   );

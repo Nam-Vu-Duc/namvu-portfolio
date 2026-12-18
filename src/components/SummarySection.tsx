@@ -5,6 +5,28 @@ import { Database, Cloud, Zap, Users } from "lucide-react";
 import data from "@/data/data.json";
 
 const aboutData = data.summary;
+const statIconMap = {
+  database: Database,
+  zap: Zap,
+  cloud: Cloud,
+  users: Users,
+} as const;
+
+type SummaryStatIconName = keyof typeof statIconMap;
+
+const isSummaryStatIconName = (name: string): name is SummaryStatIconName =>
+  Object.prototype.hasOwnProperty.call(statIconMap, name);
+
+const getStatIcon = (name: string) => {
+  if (isSummaryStatIconName(name)) {
+    return statIconMap[name];
+  }
+
+  console.warn(
+    `Unsupported summary stat icon "${name}". Allowed icons: ${Object.keys(statIconMap).join(", ")}. Falling back to "database".`,
+  );
+  return statIconMap.database;
+};
 
 export const SummarySection = () => {
   const ref = useRef(null);
@@ -61,24 +83,23 @@ export const SummarySection = () => {
 
               {/* Stats Grid */}
               <div className="grid grid-cols-2 gap-4 mt-4">
-                {[
-                  { icon: Database, label: "1+ Years", description: "Data Engineering" },
-                  { icon: Cloud, label: "50+ Pipelines", description: "Built & Deployed" },
-                  { icon: Zap, label: "10TB+", description: "Data Processed Daily" },
-                  { icon: Users, label: "15+", description: "Cross-functional Teams" },
-                ].map(({ icon: Icon, label, description }, i) => (
-                  <motion.div
-                    key={label}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : {}}
-                    transition={{ duration: 0.4, delay: 0.2 + i * 0.1 }}
-                    className="bg-card border border-border rounded-xl p-4 hover:border-primary/50 transition-colors"
-                  >
-                    <Icon className="w-5 h-5 text-primary mb-2" />
-                    <div className="text-xl font-bold text-foreground">{label}</div>
-                    <div className="text-sm text-muted-foreground">{description}</div>
-                  </motion.div>
-                ))}
+                {aboutData.stats.map(({ icon, label, description }, i) => {
+                  const Icon = getStatIcon(icon);
+
+                  return (
+                    <motion.div
+                      key={label}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={isInView ? { opacity: 1, y: 0 } : {}}
+                      transition={{ duration: 0.4, delay: 0.2 + i * 0.1 }}
+                      className="bg-card border border-border rounded-xl p-4 hover:border-primary/50 transition-colors"
+                    >
+                      <Icon className="w-5 h-5 text-primary mb-2" />
+                      <div className="text-xl font-bold text-foreground">{label}</div>
+                      <div className="text-sm text-muted-foreground">{description}</div>
+                    </motion.div>
+                  );
+                })}
               </div>
             </div>
           </motion.div>
@@ -101,9 +122,7 @@ export const SummarySection = () => {
             </h2>
 
             <div className="space-y-4 text-muted-foreground text-lg leading-relaxed">
-              <p>
-                I’m Nam, a Data Engineer with 3 years of experience building and optimizing cloud-based data platforms across AWS and Microsoft Fabric. My expertise spans scalable data pipelines, SQL optimization, data quality, and governance, complemented by experience in software development, automation, and Agile/Scrum delivery. With a background in Economics, I bridge technical and business perspectives to design data solutions that deliver measurable value.
-              </p>
+              <p>{aboutData.description}</p>
             </div>
 
             {/* Tags */}

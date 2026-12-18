@@ -1,10 +1,33 @@
 {
   "summary": {
+    "description": "I’m Nam, a Data Engineer with 2 years of experience building and optimizing cloud-based data platforms across AWS and Microsoft Fabric. My expertise spans scalable data pipelines, SQL optimization, data quality, and governance, complemented by experience in software development, automation, and Agile/Scrum delivery. With a background in Economics, I bridge technical and business perspectives to design data solutions that deliver measurable value.",
+    "stats": [
+      {
+        "icon": "database",
+        "label": "2 Years",
+        "description": "Data Engineering"
+      },
+      {
+        "icon": "zap",
+        "label": "25x",
+        "description": "Spark job performance improvement"
+      },
+      {
+        "icon": "cloud",
+        "label": "30%",
+        "description": "Faster data quality processing"
+      },
+      {
+        "icon": "users",
+        "label": "1 Hour",
+        "description": "Daily reporting time saved"
+      }
+    ],
     "highlights": [
       {
         "icon": "cloud",
         "label": "Cloud Data Platforms",
-        "description": "2 years of experience building and optimizing cloud-based data platforms across AWS, Microsoft Fabric, and Snowflake."
+        "description": "2 years of experience building and optimizing cloud-based data platforms across AWS and Microsoft Fabric."
       },
       {
         "icon": "database",
@@ -26,7 +49,10 @@
       "Airflow",
       "dbt",
       "SQL Optimization",
-      "Data Governance"
+      "Data Quality",
+      "Data Governance",
+      "Automation",
+      "Agile/Scrum"
     ]
   },
   "technicalSkills": [
@@ -50,7 +76,7 @@
       ]
     },
     {
-      "title": "Data Quality & Governance",
+      "title": "Data Quality",
       "icon": "shield-check",
       "skills": [
         "dbt",
@@ -62,7 +88,7 @@
       "title": "Data Visualization",
       "icon": "bar-chart",
       "skills": [
-        "PowerBI",
+        "Power BI",
         "Streamlit"
       ]
     },
@@ -108,23 +134,30 @@
     "Problem Solving",
     "Collaboration"
   ],
+  "languages": [
+    "English",
+    "Chinese"
+  ],
   "experience": [
     {
-      "title": "Data Engineer",
+      "title": "Data Engineer — Optum Risk Analytics",
       "company": "FPT Software",
       "location": "",
       "period": "04/2025 - Present",
-      "description": "FPT Software is a leading global IT services provider in Vietnam, specializing in digital transformation, software development, and outsourcing across various industries.",
+      "description": "Data Service Team platform for risk adjustment services, medical coding, and data analytics for healthcare payers and providers.",
       "achievements": [
-        "Developed and maintained AWS-based platform features using Snowflake and AWS (S3, Glue, EMR, EKS, Athena, Lambda) for Optum Risk Analytics.",
+        "Developed and maintained data platform features using Snowflake and AWS (S3, Glue, EMR, EKS, Athena, Lambda).",
+        "Collaborated with cross-functional teams to clarify business requirements and design data schemas and tables for integration.",
+        "Built an AI knowledge hub and used AI to accelerate business requirement analysis, implementation, code review, and testing.",
         "Optimized Spark job performance by 25x through Glue job tuning and concurrency configuration.",
-        "Improved data quality processing speed by 30% by migrating Great Expectations execution from Pandas to Snowflake engine.",
+        "Improved data quality processing speed by 30% by migrating Great Expectations execution from Pandas to Snowflake.",
         "Improved code maintainability by migrating Scala jobs to PySpark, refactoring code, and standardizing configurations from JSON to YAML.",
-        "Implemented Airflow deferrable operators to reduce EKS resource consumption and implemented data contracts for cross-team data validation.",
+        "Implemented Airflow deferrable operators to reduce EKS resource consumption.",
+        "Implemented Great Expectations, dbt tests, and data contracts for cross-team data validation.",
+        "Monitored and troubleshot Airflow pipelines, Snowflake jobs, EMR/Glue jobs, and data quality issues to maintain SLAs.",
         "Provisioned AWS infrastructure with Terraform and implemented GitHub Actions CI/CD across Dev and Prod environments.",
-        "Built Fabric-based healthcare data platform integrating hospital systems via FHIR APIs and Azure services following Medallion Architecture.",
-        "Designed star-schema data models and developed Spark transformation pipelines and dbt models across Silver and Gold layers.",
-        "Contributed to an AI-powered mapping engine to automate field mapping across heterogeneous healthcare data sources."
+        "Documented technical workflows, troubleshooting procedures, and project knowledge in Confluence.",
+        "Collaborated with US-based Enterprise, Application, and Product teams in Agile/Scrum workflows."
       ],
       "technologies": [
         "AWS",
@@ -143,11 +176,38 @@
         "dbt",
         "Terraform",
         "GitHub Actions",
+        "Pandas",
+        "Confluence"
+      ]
+    },
+    {
+      "title": "Data Engineer — Healthcare Providers Platform",
+      "company": "FPT Software",
+      "location": "",
+      "period": "04/2025 - Present",
+      "description": "Microsoft Fabric-based platform integrating hospital systems into a standardized healthcare data model and supporting external healthcare integrations.",
+      "achievements": [
+        "Integrated heterogeneous hospital data sources through FHIR APIs and Azure services.",
+        "Applied Medallion Architecture on Microsoft Fabric and managed data lineage and metadata using DataHub.",
+        "Designed star-schema data models to support healthcare analytics and downstream reporting.",
+        "Developed Spark-based transformation pipelines and dbt models across Silver and Gold layers.",
+        "Implemented data validation and quality checks across Silver and Gold layers using dbt.",
+        "Implemented schema validation, retry, and fallback mechanisms in data pipelines to improve reliability.",
+        "Contributed to an AI-powered mapping engine to automate field mapping across heterogeneous healthcare data sources.",
+        "Applied AI-assisted development to accelerate code generation, troubleshoot pipeline issues, and improve technical documentation.",
+        "Developed Power BI dashboards for healthcare data visualization and analytics.",
+        "Managed source control and development environments using Azure DevOps and Microsoft Fabric workspaces."
+      ],
+      "technologies": [
         "Microsoft Fabric",
         "FHIR APIs",
         "Azure",
         "DataHub",
-        "Power BI"
+        "Spark",
+        "dbt",
+        "Great Expectations",
+        "Power BI",
+        "Azure DevOps"
       ]
     },
     {
@@ -157,12 +217,19 @@
       "period": "04/2024 - 01/2025",
       "description": "Luklak is a next-generation unified & universal enterprise application platform that integrates diverse and specialized business functions into a single system.",
       "achievements": [
-        "Consulted 10+ businesses across diverse industries to analyze operational needs and translate requirements into CRM, HRM, and SCM solutions.",
-        "Integrated Luklak with third-party platforms (Nhanh.vn, Sapo) and automated business workflows using n8n.",
-        "Automated telesales reporting using Pandas, Google Apps Script, and n8n, reducing daily telesales reporting time by approximately 1 hour.",
-        "Designed system and workflow diagrams and created technical documentation and solution specifications."
+        "Consulted 10+ businesses across diverse industries to understand their operational needs.",
+        "Analyzed business processes and translated requirements into tailored CRM, HRM, and SCM solutions.",
+        "Integrated with third-party platforms, including Nhanh.vn and Sapo, and automated business workflows using n8n.",
+        "Automated telesales reporting using Pandas, Google Apps Script, and n8n, reducing daily report processing time by 1 hour.",
+        "Collaborated with Sales and Product teams to clarify client requirements.",
+        "Coordinated with internal teams to align solution implementation with business needs.",
+        "Created technical documentation and solution specifications.",
+        "Designed system and workflow diagrams for internal teams and clients."
       ],
       "technologies": [
+        "CRM",
+        "HRM",
+        "SCM",
         "Pandas",
         "Google Apps Script",
         "n8n",
@@ -176,6 +243,19 @@
       {
         "title": "Cloud Data Platform for BEAUTÉ Cosmetic",
         "description": "A Lambda architecture data platform on Microsoft Fabric addressing real-time analytics, customer tracking, and personalized shopping needs. Includes REST API event ingestion, fraud detection, real-time CDC streaming to Lakehouse, Medallion Architecture batch processing, Great Expectations validation, MoMo UAT payment integration, OAuth/RBAC, Content-Based Filtering recommendations, and a RAG-powered chatbot.",
+        "achievements": [
+          "Developed REST APIs to ingest customer interaction events, including clicks, scrolls, and cart actions.",
+          "Developed fraud detection mechanisms to identify suspicious customer activities.",
+          "Built real-time streaming CDC pipelines to synchronize application data into Lakehouse.",
+          "Applied Medallion Architecture to organize data processing across Bronze, Silver, and Gold layers.",
+          "Developed Spark-based data transformation pipelines for large-scale batch processing.",
+          "Implemented Great Expectations for automated data quality validation.",
+          "Integrated MoMo UAT payment processing into the web application.",
+          "Implemented OAuth authentication and role-based access control (RBAC).",
+          "Built real-time Content-Based Filtering recommendation features.",
+          "Integrated a RAG-powered chatbot for product-related queries.",
+          "Developed monitoring dashboards, analytics, and automated alerts."
+        ],
         "technologies": [
           "Microsoft Fabric",
           "Spark",
@@ -317,22 +397,22 @@
     "socialLinks": [
       {
         "icon": "phone",
-        "href": "(+84) 0357274785",
+        "href": "tel:+84357274785",
         "label": "Phone"
       },
       {
         "icon": "mail",
-        "href": "namvd.dev@gmail.com",
+        "href": "mailto:namvd.dev@gmail.com",
         "label": "Email"
       },
       {
         "icon": "github",
-        "href": "Github",
+        "href": "https://github.com/Nam-Vu-Duc",
         "label": "GitHub"
       },
       {
         "icon": "linkedin",
-        "href": "Linkedin",
+        "href": "https://www.linkedin.com/in/nam-vu-duc/",
         "label": "LinkedIn"
       },
       {

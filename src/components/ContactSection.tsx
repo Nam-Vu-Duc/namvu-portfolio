@@ -1,23 +1,40 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { Send, Github, Linkedin, Mail, MapPin, Download, Globe } from "lucide-react";
+import { Send, Github, Linkedin, Mail, MapPin, Globe, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import data from "@/data/data.json";
 
-const iconMap: Record<string, typeof Github> = {
-  Github,
-  Linkedin,
-  Mail,
-  Portfolio: Globe,
+const iconMap = {
+  phone: Phone,
+  mail: Mail,
+  github: Github,
+  linkedin: Linkedin,
+  globe: Globe,
+} as const;
+
+type SocialIconName = keyof typeof iconMap;
+
+const isSocialIconName = (name: string): name is SocialIconName =>
+  Object.prototype.hasOwnProperty.call(iconMap, name);
+
+const getSocialIcon = (name: string) => {
+  if (isSocialIconName(name)) {
+    return iconMap[name];
+  }
+
+  console.warn(
+    `Unsupported contact icon "${name}". Allowed icons: ${Object.keys(iconMap).join(", ")}. Falling back to "globe".`,
+  );
+  return iconMap.globe;
 };
 
 const socialLinks = data.contact.socialLinks.map((link) => ({
   ...link,
-  icon: iconMap[link.icon as keyof typeof iconMap],
+  icon: getSocialIcon(link.icon),
 }));
 
 export const ContactSection = () => {

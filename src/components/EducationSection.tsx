@@ -62,33 +62,45 @@ export const EducationSection = () => {
                     </h3>
                     <p className="text-lg text-primary font-medium">{edu.school}</p>
                   </div>
-                  <span className="text-sm text-primary font-mono bg-primary/10 px-3 py-1 rounded-full w-fit">
-                    GPA: {edu.gpa}
-                  </span>
-                </div>
-
-                <div className="flex flex-col sm:flex-row gap-4 mb-4 text-sm text-muted-foreground">
-                  <div className="flex items-center gap-2">
-                    <MapPin className="w-4 h-4 text-primary/60" />
-                    {edu.location}
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Calendar className="w-4 h-4 text-primary/60" />
-                    {edu.period}
-                  </div>
-                </div>
-
-                <p className="text-muted-foreground mb-4">{edu.description}</p>
-
-                <div className="text-sm text-muted-foreground">
-                  <span className="font-medium text-foreground">Highlights: </span>
-                  {edu.highlights.map((highlight, i) => (
-                    <span key={i}>
-                      {i > 0 && <span className="mx-2">•</span>}
-                      {highlight}
+                  {edu.gpa && (
+                    <span className="text-sm text-primary font-mono bg-primary/10 px-3 py-1 rounded-full w-fit">
+                      GPA: {edu.gpa}
                     </span>
-                  ))}
+                  )}
                 </div>
+
+                {(edu.location || edu.period) && (
+                  <div className="flex flex-col sm:flex-row gap-4 mb-4 text-sm text-muted-foreground">
+                    {edu.location && (
+                      <div className="flex items-center gap-2">
+                        <MapPin className="w-4 h-4 text-primary/60" />
+                        {edu.location}
+                      </div>
+                    )}
+                    {edu.period && (
+                      <div className="flex items-center gap-2">
+                        <Calendar className="w-4 h-4 text-primary/60" />
+                        {edu.period}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {edu.description && (
+                  <p className="text-muted-foreground mb-4">{edu.description}</p>
+                )}
+
+                {edu.highlights.length > 0 && (
+                  <div className="text-sm text-muted-foreground">
+                    <span className="font-medium text-foreground">Highlights: </span>
+                    {edu.highlights.map((highlight, i) => (
+                      <span key={i}>
+                        {i > 0 && <span className="mx-2">•</span>}
+                        {highlight}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
             </motion.div>
           ))}

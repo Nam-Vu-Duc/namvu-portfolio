@@ -1,6 +1,7 @@
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { motion } from "framer-motion";
 import * as Icons from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export interface DetailItem {
   title: string;
@@ -17,6 +18,12 @@ interface DetailModalProps {
   onClose: () => void;
   item: DetailItem | null;
   type: "experience" | "project";
+  navigation?: {
+    current: number;
+    total: number;
+    onPrevious: () => void;
+    onNext: () => void;
+  };
 }
 
 const getTechIcon = (iconName?: string) => {
@@ -25,20 +32,26 @@ const getTechIcon = (iconName?: string) => {
   return IconComponent ? <IconComponent className="w-3.5 h-3.5" /> : null;
 };
 
-export const DetailModal = ({ isOpen, onClose, item, type }: DetailModalProps) => {
+export const DetailModal = ({
+  isOpen,
+  onClose,
+  item,
+  type,
+  navigation,
+}: DetailModalProps) => {
   if (!item) return null;
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className="flex h-[min(90vh,760px)] max-h-[90vh] max-w-4xl flex-col overflow-hidden rounded-2xl p-0">
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}
-          className="grid grid-cols-1 md:grid-cols-5 gap-8 py-4"
+          className="grid min-h-0 flex-1 grid-cols-1 grid-rows-[auto_minmax(0,1fr)] gap-6 p-6 md:grid-cols-5 md:grid-rows-1 md:gap-8 md:p-8"
         >
           {/* Left Column - Overview Information */}
-          <div className="md:col-span-2 space-y-6 border-r border-border pr-0 md:pr-8">
+          <div className="min-h-0 space-y-6 overflow-hidden border-b border-border pb-5 md:col-span-2 md:border-b-0 md:border-r md:pb-0 md:pr-8">
             {/* Header */}
             <div>
               <h2 className="text-2xl font-bold text-foreground mb-2">
@@ -118,11 +131,14 @@ export const DetailModal = ({ isOpen, onClose, item, type }: DetailModalProps) =
 
           {/* Right Column - Achievements */}
           {item.achievements && item.achievements.length > 0 && (
-            <div className="md:col-span-3">
+            <div className="flex min-h-0 flex-col md:col-span-3">
               <h3 className="font-semibold text-foreground mb-4 text-sm uppercase tracking-wide">
                 {type === "experience" ? "Key Achievements" : "Details"}
               </h3>
-              <div className="space-y-3">
+              <div
+                key={item.title}
+                className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain pr-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              >
                 {item.achievements.map((achievement, index) => (
                   <motion.div
                     key={index}
@@ -143,6 +159,31 @@ export const DetailModal = ({ isOpen, onClose, item, type }: DetailModalProps) =
             </div>
           )}
         </motion.div>
+        {navigation && (
+          <div className="flex shrink-0 items-center justify-center gap-3 border-t border-border px-6 py-3">
+            <button
+              type="button"
+              onClick={navigation.onPrevious}
+              disabled={navigation.current <= 1}
+              aria-label="Previous job"
+              className="rounded-md p-1 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <span className="min-w-10 text-center text-sm font-mono text-muted-foreground" aria-live="polite">
+              {navigation.current}/{navigation.total}
+            </span>
+            <button
+              type="button"
+              onClick={navigation.onNext}
+              disabled={navigation.current >= navigation.total}
+              aria-label="Next job"
+              className="rounded-md p-1 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        )}
       </DialogContent>
     </Dialog>
   );

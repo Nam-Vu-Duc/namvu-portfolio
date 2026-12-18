@@ -7,8 +7,7 @@ import { useTheme } from "@/hooks/use-theme";
 const navItems = [
   { name: "Home", href: "#home" },
   { name: "Summary", href: "#summary" },
-  { name: "Technical Skills", href: "#technical-skills" },
-  { name: "Soft Skills", href: "#soft-skills" },
+  { name: "Skills", href: "#skills" },
   { name: "Experience", href: "#experience" },
   { name: "Projects", href: "#highlight-projects" },
   { name: "Education", href: "#education" },
